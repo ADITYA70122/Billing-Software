@@ -1,59 +1,76 @@
 package com.billingapp.billingsoftware.repository;
 
 import com.billingapp.billingsoftware.entity.Product;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Repository
 public class ProductRepository {
-    private final ArrayList<Product> list = new ArrayList<>();
 
+    private final JdbcTemplate jdbcTemplate;
+
+    public ProductRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    // 1. ADD
+    public Product addProduct(Product product) {
+
+        String sql = "INSERT INTO product (name, price, stock_quantity) VALUES (?, ?, ?)";
+
+        jdbcTemplate.update(sql,
+                product.getProductName(),
+                product.getProductPrice(),
+                product.getStockQuantity());
+
+        return product;
+    }
+
+    // 2. FIND BY ID
+    public Product findById(Long id) {
+        String sql = "SELECT * FROM product WHERE id = ?";
+
+        List<Product> result = jdbcTemplate.query(sql, this::mapRowToProduct, id);
+
+        return result.isEmpty() ? null : result.get(0);
+    }
+
+    // 3. FIND ALL
     public List<Product> findAll() {
-        return list;
+        String sql = "SELECT * FROM product";
+        return jdbcTemplate.query(sql, this::mapRowToProduct);
     }
 
-    public Product findById(int id) {
-        return list.stream()
-                .filter(p -> p.getProductId() == id)
-                .findFirst()
-                .orElse(null);
-    }
-    public void save(Product p) {
-        list.add(p);
-    }
-    public Product deleteById(int id) {
-        Product p = new Product();
-        //m1
-        for (int i = 0; i < list.size(); i++) {
-            if(list.get(i).getProductId() == id) {
-                p = list.get(i);
-                list.remove(i);
-            }
+    // 4. UPDATE
+    // Updates only price and stock based on your previous logic
+    public Product updateProduct(Long id, Double price, Integer stock) {
+        String sql = "UPDATE product SET price = ?, stock_quantity = ? WHERE id = ?";
 
+        int rowsAffected = jdbcTemplate.update(sql, price, stock, id);
+
+        if (rowsAffected > 0) {
+            return findById(id); // Return the updated object from DB
         }
-        return p;
-        //m2
-        //List Collection->removeif().list.removeIf(product->product.getProductId()==Id);
-    }
-    public Product updateById(int id,Product p) {
-        Product existingProduct = findById(id);
-        if(existingProduct != null) {
-            existingProduct.setProductPrice(p.getProductPrice());
-            existingProduct.setStockQuantity(p.getStockQuantity());
-            return p;
-        }
-        else  {
-            throw new RuntimeException("Product not found");
-        }
+        return null;
     }
 
-//    public List<Product> searchByName(String name) {
-//        return list.stream().filter((product -> product.getProductName().toLowerCase()
-//               .contains(name.toLowerCase())).toList();
-//    }
+    // 5. DELETE
+    public void deleteById(Long id) {
+        String sql = "DELETE FROM product WHERE id = ?";
+        jdbcTemplate.update(sql, id);
+    }
 
-
-
+    // --- Helper: RowMapper ---
+    // Maps SQL columns to the Java Product object
+    private Product mapRowToProduct(java.sql.ResultSet rs, int rowNum) throws java.sql.SQLException {
+        Product product = new Product();
+        product.setProductId(rs.getLong("id"));
+        product.setProductName(rs.getString("name"));
+        product.setProductPrice(rs.getDouble("price"));
+        // Make sure the column name matches your DB (e.g., 'stock_quantity' or 'stock')
+        product.setStockQuantity(rs.getInt("stock_quantity"));
+        return product;
+    }
 }

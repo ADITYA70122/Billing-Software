@@ -13,35 +13,33 @@ public class CustomerService {
     public CustomerService(CustomerRepository cRepository) {
         this.cRepository = cRepository;
     }
-    public List<Customer>  getAllCustomers()
-    {return cRepository.findAll();}
 
-    public Customer addCustomer(Customer customer){
-        try{
-            cRepository.save(customer);
-        }catch(Exception e){
-            System.out.println(e);
-            throw e;
-        }
-        return customer;
+    //1-> add
+    public void addCustomer(Customer customer){
+        cRepository.addCustomer(customer);
     }
-    public Customer findById(int id){
-        try{
-            return cRepository.findById(id);
-        }catch(Exception e){
-            throw e;
-        }
-    }
-    public Customer updateById(int id, Customer c) {
-        Customer existingC = findById(id);
 
-        if (existingC != null) {
-            existingC.setCustomerName(c.getCustomerName());
-            existingC.setCustomerEmail(c.getCustomerEmail());
-            existingC.setCustomerAddress(c.getCustomerAddress());
-            return existingC;
-        } else {
-            throw new RuntimeException("Customer not found");
-        }
+    //2-. findCustomerByID
+    public Customer findCustomerById(Long customerId){
+        return cRepository.findCustomerById(customerId);
     }
+
+    //3-> get all
+    public List<Customer> findAllCustomers()
+    {
+        return cRepository.findAllCustomers();
+    }
+
+    //4-> update
+    public Customer updateCustomer(Long customerId, String address, String email, String phone)
+    {
+      return cRepository.updateCustomer(customerId,address,email,phone);
+    }
+
+    //5-> delete
+    public void deleteCustomer(Long customerId)
+    {
+        cRepository.deleteCustomerByID(customerId);
+    }
+
 }

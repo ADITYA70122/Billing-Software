@@ -1,22 +1,18 @@
 package com.billingapp.billingsoftware.entity;
 
+import com.billingapp.billingsoftware.entity.Product;
+
 public class InvoiceItem {
-    //id
-    //product
-    //quantity
-    //price
-    //taxAmount
-    //total
-    private long id;
+    private Long id;
     private Product product;
-    private long quantity;
-    private double price;
-    private double taxAmount;
-    private double total;
+    private Integer quantity;
+    private Double price;
+    private Double taxAmount;
+    private Double total;
 
+    public InvoiceItem() {}
 
-
-    public InvoiceItem(long id, Product product, long quantity, double price, double taxAmount, double total) {
+    public InvoiceItem(Long id, Product product, Integer quantity, Double price, Double taxAmount, Double total) {
         this.id = id;
         this.product = product;
         this.quantity = quantity;
@@ -25,15 +21,11 @@ public class InvoiceItem {
         this.total = total;
     }
 
-    public InvoiceItem() {
-
-    }
-
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -45,35 +37,35 @@ public class InvoiceItem {
         this.product = product;
     }
 
-    public long getQuantity() {
+    public Integer getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(long quantity) {
+    public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
 
-    public double getPrice() {
+    public Double getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(Double price) {
         this.price = price;
     }
 
-    public double getTaxAmount() {
+    public Double getTaxAmount() {
         return taxAmount;
     }
 
-    public void setTaxAmount(double taxAmount) {
+    public void setTaxAmount(Double taxAmount) {
         this.taxAmount = taxAmount;
     }
 
-    public double getTotal() {
+    public Double getTotal() {
         return total;
     }
 
-    public void setTotal(double total) {
+    public void setTotal(Double total) {
         this.total = total;
     }
 }

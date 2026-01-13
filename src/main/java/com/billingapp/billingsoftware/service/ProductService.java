@@ -8,53 +8,36 @@ import java.util.List;
 
 @Service
 public class ProductService {
-    private final ProductRepository prepository;
+    private final ProductRepository repository;
 
-    public ProductService(ProductRepository prepository) {
-        this.prepository = prepository;
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
     }
 
-    public List<Product> getAllProducts() {
-        return prepository.findAll();
+    //add
+    public Product addproduct(Product product){
+        repository.addProduct(product);
+        return product;
     }
 
-    public Product createProduct(Product p) {
-        try{
-            prepository.save(p);
-        }catch(Exception e){
-            System.out.println(e);
-        }
-        return p;
+    // find by id
+    public Product findById(Long id){
+        return repository.findById(id);
+
     }
 
-    public Product findProductById(int id) {
-        try{
-            return prepository.findById(id);
-        }catch(Exception e){
-            throw e;
-        }
-    }
-    public Product deleteProductById(int id) {
-        try{
-            return prepository.deleteById(id);
-        }
-        catch(Exception e){
-            throw e;
-        }
-    }
-    public Product updateById(int id, Product p) {
-        Product existingProduct = findProductById(id);
-
-        if (existingProduct != null) {
-            existingProduct.setProductPrice(p.getProductPrice());
-            existingProduct.setStockQuantity(p.getStockQuantity());
-            return existingProduct;
-        } else {
-            throw new RuntimeException("Product not found");
-        }
+    // get product list
+    public List<Product> findAll(){
+        return repository.findAll();
     }
 
+    //update
+    public Product updateProduct(Long id, Double price, Integer stock) {
+        return repository.updateProduct(id, price, stock);
+    }
 
+    // delete
+    public void deleteById(Long id){
+        repository.deleteById(id);
+    }
 }
-
-

@@ -1,7 +1,5 @@
 package com.billingapp.billingsoftware.service;
 
-
-
 import com.billingapp.billingsoftware.dto.InvoiceItemRequestDTO;
 import com.billingapp.billingsoftware.dto.InvoiceRequestDTO;
 import com.billingapp.billingsoftware.entity.Customer;
@@ -35,7 +33,7 @@ public class InvoiceService {
 
     public Invoice generateInvoice(InvoiceRequestDTO request) {
         // Validate customer
-        Customer customer = customerRepository.findById(Math.toIntExact(request.getCustomerId()));
+        Customer customer = customerRepository.findCustomerById(request.getCustomerId());
         if (customer == null) {
             throw new RuntimeException("Customer not found with id: " + request.getCustomerId());
         }
@@ -53,7 +51,7 @@ public class InvoiceService {
         // Process each invoice item
         for (InvoiceItemRequestDTO itemDTO : request.getItems()) {
 
-            Product product = productRepository.findById(Math.toIntExact(itemDTO.getProductId()));
+            Product product = productRepository.findById(itemDTO.getProductId());
             if (product == null) {
                 throw new RuntimeException("Product not found with id: " + itemDTO.getProductId());
             }
